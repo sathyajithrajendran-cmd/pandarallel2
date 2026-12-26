@@ -265,8 +265,9 @@ def test_only_your_own_modules_are_checked_for_edits(tmp_path, monkeypatch):
         before = set(numbers.parallel_map(worker))
         (installed / "package.py").write_text("# edited")
         assert set(numbers.parallel_map(worker)) <= before, "the workers were started again"
-        (own / "module.py").write_text("answer = 'new'")
-        assert {answer for _, answer in numbers.parallel_map(worker)} == {"new"}, "the edit was not noticed"
+        # Python's cache files miss an edit within the same second that keeps the length of the file.
+        (own / "module.py").write_text("answer = 'edited'")
+        assert {answer for _, answer in numbers.parallel_map(worker)} == {"edited"}, "the edit was not noticed"
         """,
     )
     assert done.returncode == 0, done.stderr
