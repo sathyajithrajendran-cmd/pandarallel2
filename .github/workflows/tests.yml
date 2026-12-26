@@ -1,0 +1,31 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 5 * * 1" # every Monday, to notice when a new pandas changes something
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        versions:
+          - { python: "3.11", packages: "pandas==3.0.* pyarrow" }
+          - { python: "3.14", packages: "pandas pyarrow" }
+          - { python: "3.15", packages: "pandas" }
+    name: ${{ matrix.os }}, Python ${{ matrix.versions.python }}, ${{ matrix.versions.packages }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.versions.python }}
+      - run: pip install . pytest ${{ matrix.versions.packages }}
+      - run: pytest

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pandarallel2"
+version = "0.1.0"
+description = "Make pandas use every CPU core by changing one word: apply becomes parallel_apply"
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["pandas>=3.0", "cloudpickle>=3.1"]
+keywords = ["pandas", "parallel", "multiprocessing", "apply", "pandarallel"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.urls]
+Source = "https://github.com/sathyajithrajendran-cmd/pandarallel2"
+Issues = "https://github.com/sathyajithrajendran-cmd/pandarallel2/issues"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+# A test that freezes prints where every thread is stuck, then stops the run.
+faulthandler_timeout = 120
+faulthandler_exit_on_timeout = true
