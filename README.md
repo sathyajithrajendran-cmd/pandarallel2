@@ -29,7 +29,7 @@ and a new engine inside. It is an independent project, not made or endorsed by t
 You need Python 3.11 or newer and pandas 3.0 or newer.
 
 ```
-pip install https://github.com/sathyajithrajendran-cmd/pandarallel2/archive/main.zip
+pip install pandarallel2
 ```
 
 If you used pandarallel before, change the import. The methods and settings have the same names:
@@ -39,7 +39,7 @@ from pandarallel2 import pandarallel
 ```
 
 On Linux and macOS there is one difference: the workers of the original start as a copy of your running program. Here
-they start fresh, as on Windows. Please read [Good to know](#good-to-know) before you switch.
+they start fresh, as on Windows. Please read [Good to know] before you switch.
 
 ## What you can use
 
@@ -69,7 +69,7 @@ Measured on a Windows 11 laptop with 6 cores (12 logical ones), Python 3.15 and 
 | 500 waits of 10 ms, like small web requests | 5.23 s | 0.45 s | 11.6x |
 | `x + 1` on 500,000 numbers | 0.05 s | 0.16 s | 0.3x |
 
-Run [benchmark.py](benchmark.py) to measure it on your computer.
+Run [benchmark.py] to measure it on your computer.
 
 Plain pandas is the better choice in two cases:
 
@@ -134,10 +134,10 @@ after five minutes without work.
 
 ## Tests
 
-- [test_same_as_pandas.py](tests/test_same_as_pandas.py) runs about 2,000 combinations of data, options and functions in
+- [test_same_as_pandas.py] runs about 2,000 combinations of data, options and functions in
   pandas and in Pandarallel 2, and compares every value, type, label and error.
-- [test_random.py](tests/test_random.py) does the same with random tables, options and functions.
-- [test_trouble.py](tests/test_trouble.py) kills workers, presses Ctrl+C, sends things that cannot be sent, and so on.
+- [test_random.py] does the same with random tables, options and functions.
+- [test_trouble.py] kills workers, presses Ctrl+C, sends things that cannot be sent, and so on.
   Every call must end with a clear error, and the next call must work.
 
 ```
@@ -154,4 +154,11 @@ with the code that shows it.
 
 ## License
 
-[BSD 3-Clause](LICENSE), like the original pandarallel. Thank you, Manu Nalepa and all its contributors.
+[BSD 3-Clause], like the original pandarallel. Thank you, Manu Nalepa and all its contributors.
+
+[benchmark.py]: https://github.com/sathyajithrajendran-cmd/pandarallel2/blob/main/benchmark.py
+[test_same_as_pandas.py]: https://github.com/sathyajithrajendran-cmd/pandarallel2/blob/main/tests/test_same_as_pandas.py
+[test_random.py]: https://github.com/sathyajithrajendran-cmd/pandarallel2/blob/main/tests/test_random.py
+[test_trouble.py]: https://github.com/sathyajithrajendran-cmd/pandarallel2/blob/main/tests/test_trouble.py
+[BSD 3-Clause]: https://github.com/sathyajithrajendran-cmd/pandarallel2/blob/main/LICENSE
+[Good to know]: https://github.com/sathyajithrajendran-cmd/pandarallel2#good-to-know
